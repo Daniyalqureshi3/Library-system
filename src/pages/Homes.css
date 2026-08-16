@@ -1,0 +1,284 @@
+.latest {
+  width: 100%;
+  padding: 30px 0;
+}
+
+.latest-title {
+  position: relative;
+  display: inline-block;
+  margin: 20px 0 24px;
+  padding: 10px 22px;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+}
+
+.latest-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -9px;
+  width: 100%;
+  height: 3px;
+  background: #0284c7;
+  border-radius: 10px;
+}
+
+.latest-books {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 5px 5px 25px;
+  margin-bottom: 30px;
+  scroll-behavior: smooth;
+}
+
+.latest-books::-webkit-scrollbar {
+  height: 6px;
+}
+
+.latest-books::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.latest-books::-webkit-scrollbar-thumb {
+  background: #38bdf8;
+  border-radius: 10px;
+}
+
+.book-card {
+  width: 190px;
+  min-width: 190px;
+  background: #dff6ff;
+  border: 1px solid #b8e8f7;
+  border-radius: 10px;
+  padding: 10px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.15);
+}
+
+.book-cover {
+  width: 100%;
+  height: 220px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.book-title {
+  margin: 10px 0 5px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book-author {
+  margin: 0 0 7px;
+  color: #475569;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-subject,
+.book-language,
+.book-reading {
+  margin: 5px 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.book-reading {
+  color: #0284c7;
+  font-weight: 600;
+}
+
+.book-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.book-actions a {
+  display: block;
+  padding: 7px 5px;
+  border-radius: 5px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.read-btn {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.read-btn:hover {
+  background: #0369a1;
+}
+
+.download-btn {
+  background: #bae6fd;
+  color: #0369a1;
+}
+
+.download-btn:hover {
+  background: #7dd3fc;
+}
+
+.dark .book-card {
+  background: #164e63;
+  border-color: #155e75;
+}
+
+.dark .book-author {
+  color: #dbeafe;
+}
+
+.dark .book-subject,
+.dark .book-language {
+  color: #e0f2fe;
+}
+
+.dark .book-reading {
+  color: #7dd3fc;
+}
+
+.dark .download-btn {
+  background: #0c4a6e;
+  color: #e0f2fe;
+}
+
+@media (max-width: 768px) {
+  .latest {
+    padding: 20px 0;
+  }
+
+  .latest-title {
+    margin: 15px 0 20px;
+    padding: 8px 18px;
+    font-size: 22px;
+  }
+
+  .latest-books {
+    gap: 14px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+  }
+
+  .book-card {
+    width: 155px;
+    min-width: 155px;
+    padding: 8px;
+  }
+
+  .book-cover {
+    height: 185px;
+  }
+
+  .book-title {
+    font-size: 14px;
+  }
+
+  .book-author {
+    font-size: 12px;
+  }
+
+  .book-subject,
+  .book-language,
+  .book-reading {
+    font-size: 11px;
+  }
+
+  .book-actions a {
+    padding: 6px 4px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .latest {
+    padding: 15px 0;
+  }
+
+  .latest-title {
+    margin: 12px 0 18px;
+    padding: 7px 15px;
+    font-size: 19px;
+  }
+
+  .latest-title::after {
+    bottom: -7px;
+    height: 2px;
+  }
+
+  .latest-books {
+    gap: 10px;
+    padding: 3px 3px 18px;
+    margin-bottom: 22px;
+  }
+
+  .book-card {
+    width: 135px;
+    min-width: 135px;
+    padding: 7px;
+    border-radius: 8px;
+  }
+
+  .book-cover {
+    height: 160px;
+    border-radius: 6px;
+  }
+
+  .book-title {
+    margin: 8px 0 4px;
+    font-size: 13px;
+  }
+
+  .book-author {
+    font-size: 11px;
+    margin-bottom: 5px;
+  }
+
+  .book-subject,
+  .book-language,
+  .book-reading {
+    font-size: 10px;
+  }
+
+  .book-actions {
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .book-actions a {
+    padding: 5px 3px;
+    font-size: 10px;
+  }
+}
