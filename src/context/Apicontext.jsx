@@ -4,7 +4,9 @@ import axios from "axios";
 const Apicontext = createContext();
 
 const initialstate={
-list:[]
+list:[],
+ novel: [],
+ computer:[],
 }
 
 const reducer=(state, action)=>{
@@ -14,6 +16,16 @@ const reducer=(state, action)=>{
              ...state,
         list: action.payload
         } 
+        case "FETCH_NOVELS":
+        return {
+             ...state,
+        novel: action.payload
+         }
+         case"FETCH_COMPUTER":
+         return{
+            ...state,
+            computer: action.payload
+         }
         default:
             return state
     }
@@ -26,11 +38,21 @@ useEffect(() => {
     const getdata = async () => {
         try {
             const res = await axios.get("https://gutendex.com/books/");
+            const novel = await axios.get("https://gutendex.com/books/?search=novel");
+            const computer = await axios.get("https://gutendex.com/books/?search=computer");
 
         dispatch({
     type: "FETCH_BOOKS",
     payload: res.data.results
 });
+        dispatch({
+            type:"FETCH_NOVELS",
+            payload:novel.data.results
+        })
+       dispatch({
+    type: "FETCH_COMPUTER",
+    payload: computer.data.results
+})
 
         } catch (error) {
             console.log(error);

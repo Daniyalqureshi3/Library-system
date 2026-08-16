@@ -7,12 +7,6 @@ const Latest = () => {
   const { state, dispatch } = useApi();
   const { state: state1 } = usetheme();
 
-const programmingBooks = state.list.filter((book) =>
-  book.subjects?.some((subject) =>
-    subject.toLowerCase().includes("programming")
-  )
-);
-
  return (
   <div className={state1.mode ? "dark" : "light"}>
     <h2 className="latest-title">Latest Books</h2>
@@ -77,7 +71,7 @@ const programmingBooks = state.list.filter((book) =>
     {/*  */}
         <h2 className="latest-title">Programming</h2>
     <div className="latest-books">
-      {state.list.slice(0, 10).map((book) => (
+      {state.computer.slice(0, 10).map((book) => (
         <div className="book-card" key={book.id}>
           <div className="book-cover">
             <img
@@ -135,7 +129,7 @@ const programmingBooks = state.list.filter((book) =>
     {/*  */}
             <h2 className="latest-title">Novels</h2>
     <div className="latest-books">
-      {state.list.slice(0, 10).map((book) => (
+      {state.novel.slice(0, 10).map((book) => (
         <div className="book-card" key={book.id}>
           <div className="book-cover">
             <img
