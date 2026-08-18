@@ -7,6 +7,13 @@ const initialstate={
 list:[],
  novel: [],
  computer:[],
+ science:[],
+ History:[],
+ romance:[],
+ philosophy:[],
+ mystery:[],
+ poetry:[],
+ biology:[],
 }
 
 const reducer=(state, action)=>{
@@ -26,6 +33,41 @@ const reducer=(state, action)=>{
             ...state,
             computer: action.payload
          }
+         case"FETCH_SCIENCE":
+         return{
+            ...state,
+            science: action.payload
+         }
+         case"FETCH_HISTORY":
+         return{
+            ...state,
+            History: action.payload
+         }
+         case"FETCH_ROMANCE":
+         return{
+            ...state,
+            romance: action.payload
+         }
+         case"FETCH_PHILOSOPHY":
+         return{
+            ...state,
+          philosophy: action.payload
+         }
+         case"FETCH_MYSTERY":
+         return{
+            ...state,
+          mystery: action.payload
+         }
+         case"FETCH_POETRY":
+         return{
+            ...state,
+          poetry: action.payload
+         }
+         case"FETCH_BIOLOGY":
+         return{
+            ...state,
+          biology: action.payload
+         }
         default:
             return state
     }
@@ -33,6 +75,7 @@ const reducer=(state, action)=>{
 
 export const Apiprovider =({children})=>{
     const [state, dispatch] =useReducer(reducer, initialstate)
+    
 
 useEffect(() => {
     const getdata = async () => {
@@ -40,6 +83,13 @@ useEffect(() => {
             const res = await axios.get("https://gutendex.com/books/");
             const novel = await axios.get("https://gutendex.com/books/?search=novel");
             const computer = await axios.get("https://gutendex.com/books/?search=computer");
+            const science = await axios.get("https://gutendex.com/books/?search=science");
+            const History = await axios.get("https://gutendex.com/books/?search=History");
+            const romance = await axios.get("https://gutendex.com/books/?search=romance");
+            const philosophy = await axios.get("https://gutendex.com/books/?search=philosophy");
+            const mystery = await axios.get("https://gutendex.com/books/?search=mystery");
+            const poetry = await axios.get("https://gutendex.com/books/?search=poetry");
+            const biology = await axios.get("https://gutendex.com/books/?search=biology");
 
         dispatch({
     type: "FETCH_BOOKS",
@@ -53,13 +103,42 @@ useEffect(() => {
     type: "FETCH_COMPUTER",
     payload: computer.data.results
 })
+dispatch({
+    type:"FETCH_SCIENCE",
+    payload:science.data.results
+})
+dispatch({
+    type:"FETCH_HISTORY",
+    payload:History.data.results
+})
+dispatch({
+    type:"FETCH_ROMANCE",
+    payload:romance.data.results
+})
+dispatch({
+    type:"FETCH_PHILOSOPHY",
+    payload:philosophy.data.results
+})
+dispatch({
+    type:"FETCH_MYSTERY",
+    payload:mystery.data.results
+})
+dispatch({
+    type:"FETCH_POETRY",
+    payload:poetry.data.results
+})
+dispatch({
+    type:"FETCH_BIOLOGY",
+    payload:poetry.data.results
+})
 
         } catch (error) {
-            console.log(error);
+           console.log("API ERROR:", error);
         }
     };
 
     getdata();
+
 }, []);
 
     return(

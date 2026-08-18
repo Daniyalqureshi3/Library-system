@@ -6,6 +6,7 @@ import "./Homes.css"
 const Latest = () => {
   const { state, dispatch } = useApi();
   const { state: state1 } = usetheme();
+ 
 
  return (
   <div className={state1.mode ? "dark" : "light"}>
@@ -141,6 +142,7 @@ const Latest = () => {
           <h3 className="book-title">{book.title}</h3>
 
           <p className="book-author">
+            
             {book.authors?.[0]?.name}
           </p>
 
@@ -187,7 +189,7 @@ const Latest = () => {
     {/*  */}
             <h2 className="latest-title">Science</h2>
     <div className="latest-books">
-      {state.list.slice(0, 10).map((book) => (
+      {state.science.slice(0, 10).map((book) => (
         <div className="book-card" key={book.id}>
           <div className="book-cover">
             <img
@@ -245,7 +247,7 @@ const Latest = () => {
     {/*  */}
             <h2 className="latest-title">History</h2>
     <div className="latest-books">
-      {state.list.slice(0, 10).map((book) => (
+      {state.History.slice(0, 10).map((book) => (
         <div className="book-card" key={book.id}>
           <div className="book-cover">
             <img
@@ -303,7 +305,7 @@ const Latest = () => {
     {/*  */}
             <h2 className="latest-title">Romance</h2>
     <div className="latest-books">
-      {state.list.slice(0, 10).map((book) => (
+      {state.romance.slice(0, 10).map((book) => (
         <div className="book-card" key={book.id}>
           <div className="book-cover">
             <img
@@ -361,7 +363,7 @@ const Latest = () => {
     {/*  */}
             <h2 className="latest-title">Philosophy</h2>
     <div className="latest-books">
-      {state.list.slice(0, 10).map((book) => (
+      {state.philosophy.slice(0, 10).map((book) => (
         <div className="book-card" key={book.id}>
           <div className="book-cover">
             <img
@@ -419,7 +421,7 @@ const Latest = () => {
     {/*  */}
                 <h2 className="latest-title">Mystery</h2>
     <div className="latest-books">
-      {state.list.slice(0, 10).map((book) => (
+      {state.mystery.slice(0, 10).map((book) => (
         <div className="book-card" key={book.id}>
           <div className="book-cover">
             <img
@@ -535,7 +537,7 @@ const Latest = () => {
     {/*  */}
                 <h2 className="latest-title">Poetry</h2>
     <div className="latest-books">
-      {state.list.slice(0, 10).map((book) => (
+      {state.poetry.slice(0, 10).map((book) => (
         <div className="book-card" key={book.id}>
           <div className="book-cover">
             <img
@@ -593,7 +595,7 @@ const Latest = () => {
     {/*  */}
             <h2 className="latest-title">Biology</h2>
     <div className="latest-books">
-      {state.list.slice(0, 10).map((book) => (
+      {state.biology.slice(0, 10).map((book) => (
         <div className="book-card" key={book.id}>
           <div className="book-cover">
             <img

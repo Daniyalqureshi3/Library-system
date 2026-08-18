@@ -15,6 +15,9 @@ function App() {
         {
           index: true,
           element: <Homes/>
+        },
+        {
+          
         }
       ]
     },
