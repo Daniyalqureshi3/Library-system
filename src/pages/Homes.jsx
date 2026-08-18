@@ -9,7 +9,7 @@ const Latest = () => {
  
 
  return (
-  <div className={state1.mode ? "dark" : "light"}>
+  <div className={`Main ${state1.mode ? "dark" : "light"}`}>
     <h2 className="latest-title">Latest Books</h2>
 
     <div className="latest-books">
