@@ -5,6 +5,7 @@ import Layout from './layout/layout'
 import { Apiprovider } from './context/Apicontext'
 import { Toggleprovider } from './context/Toggletheme'
 import Homes from './pages/Homes'
+import All from './pages/All'
 
 function App() {
   const router = createBrowserRouter([
@@ -17,7 +18,8 @@ function App() {
           element: <Homes/>
         },
         {
-          
+          path:"All",
+          element:<All />
         }
       ]
     },

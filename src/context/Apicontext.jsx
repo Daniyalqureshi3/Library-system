@@ -1,5 +1,5 @@
 import { useContext, useReducer, createContext, useEffect } from "react";
-import axios from "axios";
+import axios, { Axios } from "axios";
 
 const Apicontext = createContext();
 
@@ -14,6 +14,7 @@ list:[],
  mystery:[],
  poetry:[],
  biology:[],
+ all:[],
 }
 
 const reducer=(state, action)=>{
@@ -68,6 +69,11 @@ const reducer=(state, action)=>{
             ...state,
           biology: action.payload
          }
+         case"FETCH_ALL":
+         return{
+            ...state,
+          all: action.payload
+         }
         default:
             return state
     }
@@ -90,6 +96,17 @@ useEffect(() => {
             const mystery = await axios.get("https://gutendex.com/books/?search=mystery");
             const poetry = await axios.get("https://gutendex.com/books/?search=poetry");
             const biology = await axios.get("https://gutendex.com/books/?search=biology");
+            const pages = await Promise.all([
+    axios.get("https://gutendex.com/books/?page=1"),
+    axios.get("https://gutendex.com/books/?page=2"),
+    axios.get("https://gutendex.com/books/?page=3"),
+    axios.get("https://gutendex.com/books/?page=4")
+]);
+const allBooks = pages.flatMap((page) => page.data.results);
+dispatch({
+    type: "FETCH_ALL",
+    payload: allBooks
+});
 
         dispatch({
     type: "FETCH_BOOKS",
