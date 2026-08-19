@@ -2,10 +2,23 @@ import React from 'react'
 import { usetheme } from '../context/Toggletheme'
 import { useApi } from '../context/Apicontext';
 import "./All.css"
+import { useState } from 'react';
 
 const All = () => {
     const {state} = usetheme();
     const {state:state2, } = useApi();
+    const [visible, setvisible] = useState(20);
+    const [loading, setloading] = useState(false)
+
+const show = () => {
+  setloading(true);
+
+  setTimeout(() => {
+    setvisible(visible + 30);
+    setloading(false);
+  }, 2000);
+};
+
 
     
   return (
@@ -13,7 +26,7 @@ const All = () => {
     <h1 className="all-title">ALL BOOKS</h1>
 
     <div className="all-books-grid">
-      {state2.all.slice(0, 100).map((book) => (
+      {state2.all.slice(0, visible).map((book) => (
         <div className="all-book-card" key={book.id}>
           <div className="all-book-cover">
             <img
@@ -68,6 +81,13 @@ const All = () => {
         </div>
       ))}
     </div>
+{loading ? (
+  <p className="loading">Loading...</p>
+) : (
+  <button onClick={show}>
+    See More
+  </button>
+)}
   </div>
 )
 }

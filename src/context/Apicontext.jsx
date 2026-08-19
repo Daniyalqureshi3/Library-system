@@ -100,7 +100,9 @@ useEffect(() => {
     axios.get("https://gutendex.com/books/?page=1"),
     axios.get("https://gutendex.com/books/?page=2"),
     axios.get("https://gutendex.com/books/?page=3"),
-    axios.get("https://gutendex.com/books/?page=4")
+    axios.get("https://gutendex.com/books/?page=4"),
+    axios.get("https://gutendex.com/books/?page=5"),
+    axios.get("https://gutendex.com/books/?page=6"),
 ]);
 const allBooks = pages.flatMap((page) => page.data.results);
 dispatch({
