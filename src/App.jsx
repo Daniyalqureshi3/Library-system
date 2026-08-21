@@ -6,6 +6,7 @@ import { Apiprovider } from './context/Apicontext'
 import { Toggleprovider } from './context/Toggletheme'
 import Homes from './pages/Homes'
 import All from './pages/All'
+import Search from './pages/Search'
 
 function App() {
   const router = createBrowserRouter([
@@ -20,6 +21,10 @@ function App() {
         {
           path:"All",
           element:<All />
+        },
+        {
+          path:"Search",
+          element:<Search />
         }
       ]
     },

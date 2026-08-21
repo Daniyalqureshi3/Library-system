@@ -15,6 +15,7 @@ list:[],
  poetry:[],
  biology:[],
  all:[],
+ searchResults: []
 }
 
 const reducer=(state, action)=>{
@@ -74,6 +75,11 @@ const reducer=(state, action)=>{
             ...state,
           all: action.payload
          }
+         case "SEARCH_BOOKS":
+    return {
+        ...state,
+        searchResults: action.payload
+    }
         default:
             return state
     }
@@ -81,6 +87,17 @@ const reducer=(state, action)=>{
 
 export const Apiprovider =({children})=>{
     const [state, dispatch] =useReducer(reducer, initialstate)
+
+    const searchBooks = async (query) => {
+    const res = await axios.get(
+        `https://gutendex.com/books/?search=${query}`
+    );
+
+    dispatch({
+        type: "SEARCH_BOOKS",
+        payload: res.data.results
+    });
+};
     
 
 useEffect(() => {
@@ -161,7 +178,7 @@ dispatch({
 }, []);
 
     return(
-      <Apicontext.Provider value={{state, dispatch}}>
+      <Apicontext.Provider value={{state, dispatch, searchBooks}}>
         {children}
       </Apicontext.Provider>
     )
