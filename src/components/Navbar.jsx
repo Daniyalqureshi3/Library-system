@@ -7,7 +7,7 @@ import { useApi } from '../context/Apicontext';
 const Navbar = () => {
   const [search, setsearch] = useState("")
   const {state, dispatch} = usetheme();
-const { searchBooks } = useApi();
+const { state: apiState, searchBooks } = useApi();
 const navigate = useNavigate();
 
 
@@ -23,19 +23,54 @@ const navigate = useNavigate();
       <NavLink className="nav-link" to="/All">All Books</NavLink>
     </div>
 
-<input
-  className="navbar-search"
-  value={search}
-  onChange={(e) => setsearch(e.target.value)}
-  onKeyDown={(e) => {
-    if (e.key === "Enter") {
-      searchBooks(search);
-      navigate("/Search");
-    }
-  }}
-  type="text"
-  placeholder="Search here"
-/>
+<div className="search-wrapper">
+  <input
+    className="navbar-search"
+    value={search}
+    onChange={(e) => {
+      setsearch(e.target.value);
+
+      if (e.target.value.trim()) {
+        searchBooks(e.target.value);
+      }
+    }}
+    onKeyDown={(e) => {
+      if (e.key === "Enter" && search.trim()) {
+        searchBooks(search);
+        setsearch("");
+        navigate("/Search");
+      }
+    }}
+    type="text"
+    placeholder="Search books..."
+  />
+
+  {search.trim() && apiState.searchResults.length > 0 && (
+    <div className="search-suggestions">
+      {apiState.searchResults.slice(0, 6).map((book) => (
+        <div
+          className="search-suggestion"
+          key={book.id}
+          onClick={() => {
+            searchBooks(book.title);
+            setsearch("");
+            navigate("/Search");
+          }}
+        >
+          <img
+            src={book.formats["image/jpeg"]}
+            alt={book.title}
+          />
+
+          <div>
+            <h4>{book.title}</h4>
+            <p>{book.authors?.[0]?.name}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  )}
+</div>
 
     <button
       className="theme-toggle"
