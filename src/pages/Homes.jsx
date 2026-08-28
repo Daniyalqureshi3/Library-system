@@ -593,9 +593,9 @@ const Latest = () => {
       ))}
     </div>
     {/*  */}
-            <h2 className="latest-title">Biology</h2>
+            <h2 className="latest-title">Advanture</h2>
     <div className="latest-books">
-      {state.biology.slice(0, 10).map((book) => (
+      {state.advanture.slice(0, 10).map((book) => (
         <div className="book-card" key={book.id}>
           <div className="book-cover">
             <img

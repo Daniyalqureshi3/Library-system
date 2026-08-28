@@ -13,7 +13,7 @@ list:[],
  philosophy:[],
  mystery:[],
  poetry:[],
- biology:[],
+ advanture:[],
  all:[],
  searchResults: []
 }
@@ -65,10 +65,10 @@ const reducer=(state, action)=>{
             ...state,
           poetry: action.payload
          }
-         case"FETCH_BIOLOGY":
+         case"FETCH_ADVANTURE":
          return{
             ...state,
-          biology: action.payload
+          advanture: action.payload
          }
          case"FETCH_ALL":
          return{
@@ -103,29 +103,20 @@ export const Apiprovider =({children})=>{
 useEffect(() => {
     const getdata = async () => {
         try {
-            const res = await axios.get("https://gutendex.com/books/");
-            const novel = await axios.get("https://gutendex.com/books/?search=novel");
-            const computer = await axios.get("https://gutendex.com/books/?search=computer");
-            const science = await axios.get("https://gutendex.com/books/?search=science");
-            const History = await axios.get("https://gutendex.com/books/?search=History");
-            const romance = await axios.get("https://gutendex.com/books/?search=romance");
-            const philosophy = await axios.get("https://gutendex.com/books/?search=philosophy");
-            const mystery = await axios.get("https://gutendex.com/books/?search=mystery");
-            const poetry = await axios.get("https://gutendex.com/books/?search=poetry");
-            const biology = await axios.get("https://gutendex.com/books/?search=biology");
-            const pages = await Promise.all([
-    axios.get("https://gutendex.com/books/?page=1"),
-    axios.get("https://gutendex.com/books/?page=2"),
-    axios.get("https://gutendex.com/books/?page=3"),
-    axios.get("https://gutendex.com/books/?page=4"),
-    axios.get("https://gutendex.com/books/?page=5"),
-    axios.get("https://gutendex.com/books/?page=6"),
+
+            const [res, novel, computer, science, History, romance, philosophy, mystery, poetry, advanture] = await Promise.all([
+  axios.get("https://gutendex.com/books/"),
+  axios.get("https://gutendex.com/books/?search=novel"),
+  axios.get("https://gutendex.com/books/?search=computer"),
+  axios.get("https://gutendex.com/books/?search=science"),
+  axios.get("https://gutendex.com/books/?search=History"),
+  axios.get("https://gutendex.com/books/?search=romance"),
+  axios.get("https://gutendex.com/books/?search=philosophy"),
+  axios.get("https://gutendex.com/books/?search=mystery"),
+  axios.get("https://gutendex.com/books/?search=poetry"),
+  axios.get("https://gutendex.com/books/?search=adventure")  
+
 ]);
-const allBooks = pages.flatMap((page) => page.data.results);
-dispatch({
-    type: "FETCH_ALL",
-    payload: allBooks
-});
 
         dispatch({
     type: "FETCH_BOOKS",
@@ -164,8 +155,8 @@ dispatch({
     payload:poetry.data.results
 })
 dispatch({
-    type:"FETCH_BIOLOGY",
-    payload:poetry.data.results
+    type:"FETCH_ADVANTURE",
+    payload:advanture.data.results
 })
 
         } catch (error) {
@@ -176,9 +167,22 @@ dispatch({
     getdata();
 
 }, []);
+const getAllBooks = async () => {
+    const pages = await Promise.all([
+        axios.get("https://gutendex.com/books/?page=3"),
+        // axios.get("https://gutendex.com/books/?page=2"),
+    ]);
+
+    const allBooks = pages.flatMap((page) => page.data.results);
+
+    dispatch({
+        type: "FETCH_ALL",
+        payload: allBooks
+    });
+};
 
     return(
-      <Apicontext.Provider value={{state, dispatch, searchBooks}}>
+      <Apicontext.Provider value={{state, dispatch, searchBooks, getAllBooks}}>
         {children}
       </Apicontext.Provider>
     )

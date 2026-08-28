@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { usetheme } from '../context/Toggletheme'
 import { useApi } from '../context/Apicontext';
 import "./All.css"
@@ -6,7 +6,7 @@ import { useState } from 'react';
 
 const All = () => {
     const {state} = usetheme();
-    const {state:state2, } = useApi();
+    const {state:state2, getAllBooks } = useApi();
     const [visible, setvisible] = useState(20);
     const [loading, setloading] = useState(false)
 
@@ -14,10 +14,13 @@ const show = () => {
   setloading(true);
 
   setTimeout(() => {
-    setvisible(visible + 30);
+    setvisible(prev=> prev + 30);
     setloading(false);
   }, 2000);
 };
+useEffect(()=>{
+  getAllBooks()
+},[]);
 
 
     
