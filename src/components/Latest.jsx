@@ -16,6 +16,8 @@ const Latest = () => {
                         <img src={book.formats["image/jpeg"]} alt={book.title} />
                         <h3>{book.title}</h3>
                         <p>{book.authors?.[0]?.name}</p>
+
+                        
                     </div>
                 ))}
             </div>
